@@ -1,0 +1,117 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Purchase {
+    int id;
+    String productName;
+    double price;
+    int quantity;
+
+    Purchase(int id, String productName, double price, int quantity) {
+        this.id = id;
+        this.productName = productName;
+        this.price = price;
+        this.quantity = quantity;
+    }
+
+    double getTotal() {
+        return price * quantity;
+    }
+}
+
+public class PurchaseManagementSystem {
+
+    static ArrayList<Purchase> purchases = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    static void addPurchase() {
+        System.out.print("Enter Purchase ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Product Name: ");
+        String productName = sc.nextLine();
+
+        System.out.print("Enter Product Price: ");
+        double price = sc.nextDouble();
+
+        System.out.print("Enter Quantity: ");
+        int quantity = sc.nextInt();
+
+        purchases.add(new Purchase(id, productName, price, quantity));
+
+        System.out.println("Purchase added successfully!");
+    }
+
+    static void displayPurchases() {
+        if (purchases.isEmpty()) {
+            System.out.println("No purchase records available.");
+            return;
+        }
+
+        System.out.println("\nPurchase Records");
+        System.out.println("-----------------------------------------------");
+
+        System.out.printf("%-10s %-15s %-12s %-10s %-12s%n",
+                "ID", "Product", "Price", "Quantity", "Total");
+
+        for (Purchase purchase : purchases) {
+            System.out.printf("%-10d %-15s %-12.2f %-10d %-12.2f%n",
+                    purchase.id,
+                    purchase.productName,
+                    purchase.price,
+                    purchase.quantity,
+                    purchase.getTotal());
+        }
+    }
+
+    static void calculateTotalPurchase() {
+        double total = 0;
+
+        for (Purchase purchase : purchases) {
+            total += purchase.getTotal();
+        }
+
+        System.out.printf("Total Purchase Amount: %.2f%n", total);
+    }
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+            System.out.println("\n===== Purchase Management System =====");
+            System.out.println("1. Add Purchase");
+            System.out.println("2. Display Purchases");
+            System.out.println("3. Calculate Total Purchase");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    addPurchase();
+                    break;
+
+                case 2:
+                    displayPurchases();
+                    break;
+
+                case 3:
+                    calculateTotalPurchase();
+                    break;
+
+                case 4:
+                    System.out.println("Thank you for using Purchase Management System!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
